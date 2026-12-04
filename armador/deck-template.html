@@ -33,6 +33,9 @@ html,body{margin:0;background:var(--bg)}
 .contact{font-family:var(--sans);font-size:clamp(12px,1.15vw,17px);color:var(--ink);text-align:right}
 .contact[hidden]{display:none}
 .contact a{font-weight:600;text-decoration:none;color:var(--ink);margin-left:.4em;white-space:nowrap}
+.contact .txt a{margin-left:.3em}
+.contact a:hover{text-decoration:underline}
+.contact .sep{margin:0 .7em;color:var(--soft)}
 .intro{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(24px,5vw,90px);max-width:1500px;margin:0 auto;padding:clamp(48px,7vw,120px) clamp(20px,6vw,110px)}
 .ttl{justify-self:end;text-align:right}
 .ttl h1{margin:0;font-family:var(--title);font-weight:700;font-size:clamp(30px,3.4vw,54px);line-height:1.15;letter-spacing:.005em;text-transform:uppercase;color:var(--ink)}
@@ -54,7 +57,7 @@ html,body{margin:0;background:var(--bg)}
 <header class="hdr">
   <video autoplay muted loop playsinline preload="auto" aria-hidden="true" src="__HDRVIDEO__" onerror="this.remove()"></video>
   <a class="brand" href="https://www.bleedvfx.com" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 1210.45 348.63" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bleed"><path d="M0 0h48.34v141.36c17.330-22.22 43.7-36.87 83.5-36.87 66.65 0 117.68 48.83 117.68 120.85s-51.03 123.29-117.68 123.29c-39.79 0-66.16-14.650-83.5-36.87v31.98H0zm125.98 305.18c45.17 0 75.2-36.62 75.2-79.830s-30.03-77.39-75.2-77.39-77.39 34.18-77.39 77.39 32.23 79.83 77.39 79.83"/><path d="M355.22 343.75h-48.34V0h48.34z"/><path d="M533.45 104.49c68.36 0 112.79 50.78 112.79 113.53 0 7.32-.49 14.89-1.95 22.46H462.41c2.2 35.16 32.23 62.74 72.75 62.74 29.3 0 52.73-12.45 70.31-40.04l35.64 25.88c-21.73 39.06-64.45 59.57-105.96 59.57-70.8 0-122.8-52.25-122.8-121.83s50.05-122.31 121.09-122.31Zm63.72 99.86c-2.93-32.96-30.52-56.15-64.21-56.15-35.89 0-63.23 23.19-69.34 56.15h133.54Z"/><path d="M807.62 104.49c68.36 0 112.79 50.78 112.79 113.53 0 7.32-.49 14.89-1.95 22.46H736.58c2.2 35.160 32.23 62.74 72.75 62.74 29.3 0 52.73-12.45 70.31-40.04l35.64 25.88c-21.73 39.06-64.45 59.57-105.96 59.57-70.8 0-122.8-52.25-122.8-121.83s50.05-122.31 121.09-122.31Zm63.72 99.86c-2.93-32.96-30.52-56.15-64.21-56.15-35.89 0-63.23 23.19-69.34 56.15h133.54Z"/><path d="M1078.61 104.49c39.79 0 66.16 14.65 83.5 36.87V0h48.34v343.75h-48.34v-31.98c-17.33 22.22-43.7 36.87-83.5 36.87-66.65 0-117.68-51.27-117.68-123.29s51.030-120.85 117.68-120.85Zm-69.33 120.85c0 43.21 30.03 79.83 75.2 79.83s77.39-36.62 77.39-79.83-32.47-77.39-77.39-77.39-75.2 34.18-75.2 77.39"/></svg><span class="rot" aria-hidden="true"><span style="animation-delay:0s">creative studio</span><span style="animation-delay:3s">mesmerizing product shots</span><span style="animation-delay:6s">photoreal &amp; abstract imagery</span><span style="animation-delay:9s">direction &amp; production</span><span style="animation-delay:12s">food &amp; beverage visuals</span><span style="animation-delay:15s">product demo films</span><span style="animation-delay:18s">dynamic simulations</span><span style="animation-delay:21s">high-end vfx</span><span style="animation-delay:24s">hybrid pipelines</span><span style="animation-delay:27s">curiosity-driven CGI</span><span style="animation-delay:30s">product visualization</span><span style="animation-delay:33s">creative experimentation</span><span style="animation-delay:36s">visuals beyond the obvious</span><span style="animation-delay:39s">creative &amp; technical craft</span></span></a>
-  <div class="contact" id="contact" hidden><span class="txt" id="ctext"></span><a id="cmail" href="#"></a></div>
+  <div class="contact" id="contact" hidden><span class="txt">See more at <a href="https://www.bleedvfx.com" target="_blank" rel="noopener">bleedvfx.com</a><span class="sep">|</span>Get in touch:</span><a id="cmail" href="#"></a></div>
 </header>
 <section class="intro">
   <div class="ttl"><h1 id="title"></h1><hr></div>
@@ -77,7 +80,6 @@ document.getElementById('title').textContent = DECK.title || '';
 document.getElementById('lead').textContent = DECK.lead || '';
 if (DECK.contact && DECK.contact.on) {
   const c=document.getElementById('contact'); c.hidden=false;
-  document.getElementById('ctext').textContent = DECK.contact.text || '';
   const m=document.getElementById('cmail'); m.textContent = DECK.contact.email || ''; m.href = 'mailto:' + (DECK.contact.email || '');
 }
 

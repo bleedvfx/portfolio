@@ -36,7 +36,7 @@ header h1 span{font-weight:400;color:#3D3D3D}
 .proj h2 small{font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--mid)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .card{position:relative;background:var(--card);border-radius:8px;overflow:hidden;cursor:pointer;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .12s}
-.card .fr{aspect-ratio:4/3;background:#111;display:flex;align-items:center;justify-content:center}
+.card .fr{position:relative;aspect-ratio:4/3;background:#111;display:flex;align-items:center;justify-content:center}
 .card img,.card video{width:100%;height:100%;object-fit:contain;display:block}
 .card .meta{padding:6px 8px 8px;font-size:12px;color:var(--mid);display:flex;justify-content:space-between;gap:6px}
 .card .meta .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -125,10 +125,9 @@ body.only .proj.none{display:none}
         <label class="f"><span>Nombre de la carpeta (va en el link)</span><input id="slug" placeholder="ej: food-beverage"><span class="hint" id="slugHint"></span></label>
         <label class="f"><span>Título</span><input id="title" placeholder="ej: Food & Beverage"></label>
         <label class="f"><span>Texto</span><textarea id="lead" placeholder="ej: Explore a selection of our food & beverage projects…"></textarea></label>
-        <label class="sw"><input type="checkbox" id="cOn"> Mostrar contacto en el encabezado</label>
+        <label class="sw"><input type="checkbox" id="cOn"> Mostrar links y contacto en el encabezado</label>
         <div id="cBox">
-          <label class="f"><span>Texto del contacto</span><input id="cText"></label>
-          <label class="f"><span>Mail</span><input id="cMail" type="email"></label>
+          <label class="f"><span>Mail de contacto</span><input id="cMail" type="email"><span class="hint">Se ve así: See more at bleedvfx.com | Get in touch: <b id="cMailEcho"></b></span></label>
         </div>
       </div>
       <div class="box" style="padding-bottom:6px"><h3><span>Orden del deck</span><span id="selCount" style="letter-spacing:0;text-transform:none;font-weight:400;color:var(--mid)"></span></h3></div>
@@ -219,17 +218,27 @@ state.items = state.items.filter(p=>BYP[p]);   // si algo se borró de GitHub, s
 // ---------- catálogo ----------
 const projs=[...new Map(ALL.map(x=>[x.proj,x.label])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));
 $('#fProj').innerHTML += projs.map(([k,l])=>`<option value="${esc(k)}">${esc(l)} · ${k.split('/')[0]}</option>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{const m=e.target; if(e.isIntersecting && !m.getAttribute('src')){ m.src=m.dataset.src; }}),{rootMargin:'400px'});
 function recordDims(p,w,h){ if(w&&h&&(!DIMS[p]||DIMS[p][0]!==w||DIMS[p][1]!==h)){ DIMS[p]=[w,h]; clearTimeout(recordDims.t); recordDims.t=setTimeout(saveDims,800);} }
-function mediaEl(x, small){
-  let m;
-  if(x.v){ m=document.createElement('video'); m.muted=true; m.loop=true; m.playsInline=true; m.preload='metadata';
-    m.dataset.src=mediaUrl(x.p)+'#t=0.1';
-    m.addEventListener('loadedmetadata',()=>recordDims(x.p,m.videoWidth,m.videoHeight));
-    if(!small){ m.parentHover=true; }
-  } else { m=document.createElement('img'); m.alt=''; m.decoding='async'; m.dataset.src=mediaUrl(x.p);
-    m.addEventListener('load',()=>recordDims(x.p,m.naturalWidth,m.naturalHeight)); }
-  io.observe(m); return m;
+// miniaturas: carga diferida nativa del navegador (loading=lazy)
+function mediaEl(x){
+  if(!x.v){ const m=new Image(); m.alt=''; m.decoding='async'; m.loading='lazy';
+    m.addEventListener('load',()=>recordDims(x.p,m.naturalWidth,m.naturalHeight)); m.src=mediaUrl(x.p); return m; }
+  if(x.ps){ const m=new Image(); m.alt=''; m.decoding='async'; m.loading='lazy'; m.src=mediaUrl(x.ps); return m; }
+  const v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.preload='metadata';
+  v.addEventListener('loadedmetadata',()=>recordDims(x.p,v.videoWidth,v.videoHeight)); v.src=mediaUrl(x.p)+'#t=0.1'; return v;
+}
+// al pasar el mouse sobre un video: se reproduce (si tenía imagen de espera, se crea el video encima)
+function hoverPlay(card,x){
+  let v=null;
+  card.addEventListener('mouseenter',()=>{
+    v = card.querySelector('video');
+    if(!v){ v=document.createElement('video'); v.muted=true; v.loop=true; v.playsInline=true; v.preload='auto';
+      v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111';
+      v.addEventListener('loadedmetadata',()=>recordDims(x.p,v.videoWidth,v.videoHeight));
+      v.src=mediaUrl(x.p); card.querySelector('.fr').appendChild(v); }
+    v.play().catch(()=>{});
+  });
+  card.addEventListener('mouseleave',()=>{ if(v) v.pause(); });
 }
 const cardEls={};
 const cat=$('#cat'); cat.innerHTML='';
@@ -243,7 +252,7 @@ projs.forEach(([k,l])=>{
     c.title=x.p.split('/').pop()+(x.size?` · ${(x.size/1e6).toFixed(1)} MB`:'');
     const fr=document.createElement('div'); fr.className='fr'; const m=mediaEl(x); fr.appendChild(m); c.appendChild(fr);
     c.insertAdjacentHTML('beforeend',`<span class="tag">${x.v?'Video':'Foto'}</span><span class="num"></span><div class="meta"><span class="n">${esc(x.name)}</span>${(!x.v&&x.size>HEAVY)?`<span class="heavy" title="Foto pesada: tarda en cargar en el celular">${(x.size/1e6).toFixed(1)} MB</span>`:''}</div>`);
-    if(x.v){ c.addEventListener('mouseenter',()=>{ if(m.getAttribute('src')) m.play().catch(()=>{}); }); c.addEventListener('mouseleave',()=>m.pause()); }
+    if(x.v) hoverPlay(c,x);
     c.addEventListener('click',()=>toggle(x.p));
     cardEls[x.p]=c; g.appendChild(c);
   });
@@ -301,7 +310,7 @@ function renderList(){
 // ---------- textos ----------
 function bindText(){
   $('#slug').value=state.slug||''; $('#title').value=state.title||''; $('#lead').value=state.lead||'';
-  $('#cOn').checked=!!state.contact.on; $('#cText').value=state.contact.text||''; $('#cMail').value=state.contact.email||'';
+  $('#cOn').checked=!!state.contact.on; $('#cMail').value=state.contact.email||''; $('#cMailEcho').textContent=state.contact.email||'';
   $('#cBox').style.display=state.contact.on?'':'none'; slugHint();
 }
 function slugHint(){ const s=slugify($('#slug').value); $('#slugHint').textContent = s ? `Link: ${siteUrl()}decks/${s}/` : ''; }
@@ -310,8 +319,7 @@ $('#slug').addEventListener('blur',()=>{ $('#slug').value=state.slug=slugify($('
 $('#title').addEventListener('input',()=>{state.title=$('#title').value; saveDraft();});
 $('#lead').addEventListener('input',()=>{state.lead=$('#lead').value; saveDraft();});
 $('#cOn').addEventListener('change',()=>{state.contact.on=$('#cOn').checked; $('#cBox').style.display=state.contact.on?'':'none'; saveDraft();});
-$('#cText').addEventListener('input',()=>{state.contact.text=$('#cText').value; saveDraft();});
-$('#cMail').addEventListener('input',()=>{state.contact.email=$('#cMail').value.trim(); saveDraft();});
+$('#cMail').addEventListener('input',()=>{state.contact.email=$('#cMail').value.trim(); $('#cMailEcho').textContent=state.contact.email; saveDraft();});
 
 // ---------- medidas ----------
 function measure(p){ return new Promise(res=>{
@@ -329,7 +337,7 @@ async function ensureDims(){
 // ---------- armar el deck ----------
 function deckData(){
   return { bases:urls(), title:state.title.trim(), lead:state.lead.trim(),
-    contact:{on:!!state.contact.on, text:state.contact.text.trim(), email:state.contact.email.trim()},
+    contact:{on:!!state.contact.on, email:(state.contact.email||'').trim()},
     items: state.items.map(p=>{ const x=BYP[p], d=DIMS[p]; const o={p, w:d[0], h:d[1], v:x.v}; if(x.u) o.u=x.u; if(x.ps) o.ps=x.ps; if(x.extPs) o.ps=x.extPs; return o; }) };
 }
 function deckHtml(){
