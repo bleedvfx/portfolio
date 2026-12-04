@@ -52,7 +52,7 @@ html,body{margin:0;background:var(--bg)}
 </head>
 <body>
 <header class="hdr">
-  <video autoplay muted loop playsinline preload="auto" aria-hidden="true" src="https://bleedvfx.github.io/portfolio/brand/header_bg.mp4" onerror="this.remove()"></video>
+  <video autoplay muted loop playsinline preload="auto" aria-hidden="true" src="__HDRVIDEO__" onerror="this.remove()"></video>
   <a class="brand" href="https://www.bleedvfx.com" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 1210.45 348.63" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bleed"><path d="M0 0h48.34v141.36c17.330-22.22 43.7-36.87 83.5-36.87 66.65 0 117.68 48.83 117.68 120.85s-51.03 123.29-117.68 123.29c-39.79 0-66.16-14.650-83.5-36.87v31.98H0zm125.98 305.18c45.17 0 75.2-36.62 75.2-79.830s-30.03-77.39-75.2-77.39-77.39 34.18-77.39 77.39 32.23 79.83 77.39 79.83"/><path d="M355.22 343.75h-48.34V0h48.34z"/><path d="M533.45 104.49c68.36 0 112.79 50.78 112.79 113.53 0 7.32-.49 14.89-1.95 22.46H462.41c2.2 35.16 32.23 62.74 72.75 62.74 29.3 0 52.73-12.45 70.31-40.04l35.64 25.88c-21.73 39.06-64.45 59.57-105.96 59.57-70.8 0-122.8-52.25-122.8-121.83s50.05-122.31 121.09-122.31Zm63.72 99.86c-2.93-32.96-30.52-56.15-64.21-56.15-35.89 0-63.23 23.19-69.34 56.15h133.54Z"/><path d="M807.62 104.49c68.36 0 112.79 50.78 112.79 113.53 0 7.32-.49 14.89-1.95 22.46H736.58c2.2 35.160 32.23 62.74 72.75 62.74 29.3 0 52.73-12.45 70.31-40.04l35.64 25.88c-21.73 39.06-64.45 59.57-105.96 59.57-70.8 0-122.8-52.25-122.8-121.83s50.05-122.31 121.09-122.31Zm63.72 99.86c-2.93-32.96-30.52-56.15-64.21-56.15-35.89 0-63.23 23.19-69.34 56.15h133.54Z"/><path d="M1078.61 104.49c39.79 0 66.16 14.65 83.5 36.87V0h48.34v343.75h-48.34v-31.98c-17.33 22.22-43.7 36.87-83.5 36.87-66.65 0-117.68-51.27-117.68-123.29s51.030-120.85 117.68-120.85Zm-69.33 120.85c0 43.21 30.03 79.83 75.2 79.83s77.39-36.62 77.39-79.83-32.47-77.39-77.39-77.39-75.2 34.18-75.2 77.39"/></svg><span class="rot" aria-hidden="true"><span style="animation-delay:0s">creative studio</span><span style="animation-delay:3s">mesmerizing product shots</span><span style="animation-delay:6s">photoreal &amp; abstract imagery</span><span style="animation-delay:9s">direction &amp; production</span><span style="animation-delay:12s">food &amp; beverage visuals</span><span style="animation-delay:15s">product demo films</span><span style="animation-delay:18s">dynamic simulations</span><span style="animation-delay:21s">high-end vfx</span><span style="animation-delay:24s">hybrid pipelines</span><span style="animation-delay:27s">curiosity-driven CGI</span><span style="animation-delay:30s">product visualization</span><span style="animation-delay:33s">creative experimentation</span><span style="animation-delay:36s">visuals beyond the obvious</span><span style="animation-delay:39s">creative &amp; technical craft</span></span></a>
   <div class="contact" id="contact" hidden><span class="txt" id="ctext"></span><a id="cmail" href="#"></a></div>
 </header>
@@ -67,6 +67,10 @@ html,body{margin:0;background:var(--bg)}
 // Contenido del deck (lo genera el armador)
 const DECK = JSON.parse(document.getElementById('deck-data').textContent);
 const BASE = DECK.base || 'https://bleedvfx.github.io/';
+const BASES = DECK.bases || {};
+// Dirección de cada archivo: según el repo donde vive (web, portfolio…)
+function fileUrl(p){ if(/^https?:/.test(p)) return p; const i=p.indexOf('/'), repo=p.slice(0,i), rest=p.slice(i+1);
+  return BASES[repo] ? BASES[repo]+encodeURI(rest) : BASE+encodeURI(p); }
 // Cada pieza: p = archivo (repo/carpeta/archivo), w/h = resolución nativa, v = es video, u = case en la web, ps = imagen de espera
 const ITEMS = DECK.items;
 document.getElementById('title').textContent = DECK.title || '';
@@ -86,11 +90,11 @@ const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es=>es.
 const els = ITEMS.map(it=>{
   const a=document.createElement(it.u?'a':'div'); a.className='it';
   if(it.u){ a.href=it.u; a.target='_blank'; a.rel='noopener'; } else a.classList.add('nolink');
-  const url=BASE+encodeURI(it.p);
+  const url=fileUrl(it.p);
   let m;
   if(it.v){ m=document.createElement('video'); m.muted=true; m.loop=true; m.playsInline=true;
     m.setAttribute('muted',''); m.setAttribute('playsinline','');
-    if(it.ps){ m.preload='none'; m.poster=/^https?:/.test(it.ps)?it.ps:BASE+encodeURI(it.ps); m.dataset.src=url; }
+    if(it.ps){ m.preload='none'; m.poster=fileUrl(it.ps); m.dataset.src=url; }
     else { m.preload='metadata'; m.src=url+'#t=0.001'; }   // sin imagen de espera: muestra el primer cuadro
     if(io) io.observe(m); else { if(!m.src) m.src=m.dataset.src; m.autoplay=true; } }
   else { m=document.createElement('img'); m.loading='lazy'; m.decoding='async'; m.alt=''; m.src=url; }

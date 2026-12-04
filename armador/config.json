@@ -1,41 +1,121 @@
 {
-  "base": "https://bleedvfx.github.io/",
   "owner": "bleedvfx",
+  "site": "https://work.bleedvfx.com/",
+  "urls": {
+    "web": "https://bleedvfx.github.io/web/",
+    "portfolio": "https://work.bleedvfx.com/"
+  },
+  "headerVideo": "https://work.bleedvfx.com/brand/header_bg.mp4",
   "sources": [
-    { "repo": "web", "folder": "" },
-    { "repo": "portfolio", "folder": "media/" }
+    {
+      "repo": "web",
+      "folder": ""
+    },
+    {
+      "repo": "portfolio",
+      "folder": "media/"
+    }
   ],
   "contact": {
     "text": "For more info about these or other projects contact",
     "email": "lisa@bleedvfx.com"
   },
   "projects": {
-    "web/amazfit_cheetah_2_pro": { "label": "Amazfit Cheetah 2 Pro", "case": "https://www.bleedvfx.com/amazfitcheetah2pro" },
-    "web/cif_cleanboost": { "label": "CIF Clean Boost", "case": "https://www.bleedvfx.com/cifcleanboost" },
-    "web/cif_mercury": { "label": "CIF Mercury", "case": "https://www.bleedvfx.com/cifmercury" },
-    "web/cofler_alfablock": { "label": "Cofler Alfablock", "case": "https://www.bleedvfx.com/cofleralfablock" },
-    "web/coors_freeze_the_world": { "label": "Coors Freeze the World", "case": "https://www.bleedvfx.com/coorsftw" },
-    "web/dove_stick": { "label": "Dove", "case": "https://www.bleedvfx.com/dovestick" },
-    "web/jeep_volcano": { "label": "Jeep Volcano", "case": "https://www.bleedvfx.com/jeepvolcano" },
-    "web/linkin_park_tem": { "label": "Linkin Park", "case": "https://www.bleedvfx.com/linkinparktem" },
-    "web/play_pieces": { "label": "Play Pieces", "case": "https://www.bleedvfx.com/playpieces" },
-    "web/puma_nitro": { "label": "Puma Nitro", "case": "https://www.bleedvfx.com/pumanitro" },
-    "web/reeses_puffs": { "label": "Reese's Puffs", "case": "https://www.bleedvfx.com/reesespuffsmoreyes" },
-    "web/sephora_feat_ztao": { "label": "Sephora ft. Ztao", "case": "https://www.bleedvfx.com/sephorafeatztao" },
-    "web/sephora_feature": { "label": "Sephora", "case": "https://www.bleedvfx.com/sephorafeature" },
-    "web/simply_spiked_stff": { "label": "Simply Spiked", "case": "https://www.bleedvfx.com/simplyspikedstff" },
-    "web/walls_doodles": { "label": "Wall's", "case": "https://www.bleedvfx.com/wallsdoodles" },
-    "portfolio/media/aquafina": { "label": "Aquafina" },
-    "portfolio/media/chocolate_swirl": { "label": "Chocolate Swirl" },
-    "portfolio/media/chokis": { "label": "Chokis" },
-    "portfolio/media/cofler_rellenos": { "label": "Cofler Rellenos" },
-    "portfolio/media/corona_07-07-25": { "label": "Corona" },
-    "portfolio/media/danone": { "label": "Danone" },
-    "portfolio/media/danone_cachaca": { "label": "Danone Cachaça" },
-    "portfolio/media/dutchlady": { "label": "Dutch Lady" },
-    "portfolio/media/lipton_04-04-23": { "label": "Lipton" },
-    "portfolio/media/milk_shots": { "label": "Milk Shots" },
-    "portfolio/media/peppers": { "label": "Peppers" },
-    "portfolio/media/quaker_08-06-20": { "label": "Quaker" }
+    "web/amazfit_cheetah_2_pro": {
+      "label": "Amazfit Cheetah 2 Pro",
+      "case": "https://www.bleedvfx.com/amazfitcheetah2pro"
+    },
+    "web/cif_cleanboost": {
+      "label": "CIF Clean Boost",
+      "case": "https://www.bleedvfx.com/cifcleanboost"
+    },
+    "web/cif_mercury": {
+      "label": "CIF Mercury",
+      "case": "https://www.bleedvfx.com/cifmercury"
+    },
+    "web/cofler_alfablock": {
+      "label": "Cofler Alfablock",
+      "case": "https://www.bleedvfx.com/cofleralfablock"
+    },
+    "web/coors_freeze_the_world": {
+      "label": "Coors Freeze the World",
+      "case": "https://www.bleedvfx.com/coorsftw"
+    },
+    "web/dove_stick": {
+      "label": "Dove",
+      "case": "https://www.bleedvfx.com/dovestick"
+    },
+    "web/jeep_volcano": {
+      "label": "Jeep Volcano",
+      "case": "https://www.bleedvfx.com/jeepvolcano"
+    },
+    "web/linkin_park_tem": {
+      "label": "Linkin Park",
+      "case": "https://www.bleedvfx.com/linkinparktem"
+    },
+    "web/play_pieces": {
+      "label": "Play Pieces",
+      "case": "https://www.bleedvfx.com/playpieces"
+    },
+    "web/puma_nitro": {
+      "label": "Puma Nitro",
+      "case": "https://www.bleedvfx.com/pumanitro"
+    },
+    "web/reeses_puffs": {
+      "label": "Reese's Puffs",
+      "case": "https://www.bleedvfx.com/reesespuffsmoreyes"
+    },
+    "web/sephora_feat_ztao": {
+      "label": "Sephora ft. Ztao",
+      "case": "https://www.bleedvfx.com/sephorafeatztao"
+    },
+    "web/sephora_feature": {
+      "label": "Sephora",
+      "case": "https://www.bleedvfx.com/sephorafeature"
+    },
+    "web/simply_spiked_stff": {
+      "label": "Simply Spiked",
+      "case": "https://www.bleedvfx.com/simplyspikedstff"
+    },
+    "web/walls_doodles": {
+      "label": "Wall's",
+      "case": "https://www.bleedvfx.com/wallsdoodles"
+    },
+    "portfolio/media/aquafina": {
+      "label": "Aquafina"
+    },
+    "portfolio/media/chocolate_swirl": {
+      "label": "Chocolate Swirl"
+    },
+    "portfolio/media/chokis": {
+      "label": "Chokis"
+    },
+    "portfolio/media/cofler_rellenos": {
+      "label": "Cofler Rellenos"
+    },
+    "portfolio/media/corona_07-07-25": {
+      "label": "Corona"
+    },
+    "portfolio/media/danone": {
+      "label": "Danone"
+    },
+    "portfolio/media/danone_cachaca": {
+      "label": "Danone Cachaça"
+    },
+    "portfolio/media/dutchlady": {
+      "label": "Dutch Lady"
+    },
+    "portfolio/media/lipton_04-04-23": {
+      "label": "Lipton"
+    },
+    "portfolio/media/milk_shots": {
+      "label": "Milk Shots"
+    },
+    "portfolio/media/peppers": {
+      "label": "Peppers"
+    },
+    "portfolio/media/quaker_08-06-20": {
+      "label": "Quaker"
+    }
   }
 }
